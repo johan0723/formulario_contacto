@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de contacto</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        flex-direction: column;
+    }
+
+    form {
+        background-color: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 400px;
+    }
+
+    label {
+        display: block;
+        margin-top: 10px;
+        color: #333;
+    }
+
+    input, textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 4px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+        font-size: 1em;
+        resize: vertical;
+    }
+
+    input:focus, textarea:focus {
+        border-color: #4A9E27;
+        outline: none;
+    }
+
+    .button-container {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+    }
+
+    button:hover {
+        background-color: #3e8e22;
+    }
+
+    .error {
+        color: red;
+        font-size: 0.9em;
+    }
+
+    .btn-limpiar {
+        background-color: #c8c8c8;
+        color: #000000;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 1em;
+        width: 48%;
+    }
+
+    .btn-enviar {
+        background-color: #4A9E27;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 1em;
+        width: 48%;
+    }
+
+    .btn-limpiar:hover {
+        background-color: #dfdfdf;
+    }
+
+    .contact-text {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .contact-text h2 {
+        margin: 0;
+        font-size: 2.3em;
+        color: #333;
+    }
+
+    .contact-text p {
+        margin: 5px 0 0;
+        font-size: 1.1em;
+        color: #666;
+    }
+    </style>
+</head>
+<body>
+    <div class="contact-text">
+        <h2>Contáctanos</h2>
+        <p>Si tienes alguna pregunta o comentario, no dudes en ponerte en contacto con nosotros. Estaremos encantados de ayudarte.</p>
+    </div>
+
+    <form id="formulario">
+        <label>Nombre completo:
+            <input type="text" id="nombre" name="nombre">
+            <span class="error" id="error-nombre"></span>
+        </label>
+        <label>Correo electrónico:
+            <input type="email" id="correo" name="correo">
+            <span class="error" id="error-correo"></span>
+        </label>
+        <label>Teléfono:
+            <input type="text" id="telefono" name="telefono" maxlength="10">
+            <span class="error" id="error-telefono"></span>
+        </label>
+        <label>Mensaje:
+            <textarea id="mensaje" name="mensaje"></textarea>
+            <span class="error" id="error-mensaje"></span>
+        </label>
+        <div class="button-container">
+            <button type="submit" class="btn-enviar">Enviar</button>
+            <button type="button" id="limpiar" class="btn-limpiar">Limpiar Formulario</button>
+        </div>
+    </form>
+
+    <script src="formulario.js"></script>
+</body>
+</html>
